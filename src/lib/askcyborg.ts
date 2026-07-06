@@ -34,6 +34,12 @@ let _cache: PreviewEntry[] | null = null;
 let _cacheTimestamp = 0;
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
+/** Test-only: clear the module-level corpus cache between test cases. */
+export function _resetPreviewCorpusCache(): void {
+  _cache = null;
+  _cacheTimestamp = 0;
+}
+
 export async function loadPreviewCorpus(): Promise<PreviewEntry[]> {
   const now = Date.now();
   if (_cache && now - _cacheTimestamp < CACHE_TTL_MS) return _cache;
@@ -86,6 +92,14 @@ export async function searchCompanies(
   return matches.slice(0, limit).map((m) => m.entry);
 }
 
+/**
+ * UTM params appended to every user-clickable askcyborg.com link the server
+ * emits, so MCP-driven traffic is attributable in analytics. The main app
+ * captures utm_source on landing. Machine-fetched URLs (the preview JSON
+ * corpus above) stay bare.
+ */
+export const MCP_UTM_QUERY = "utm_source=mcp&utm_medium=ai_assistant";
+
 export function previewUrl(slug: string): string {
-  return `${askCyborgConfig.apiBase}/preview/${slug}`;
+  return `${askCyborgConfig.apiBase}/preview/${slug}?${MCP_UTM_QUERY}`;
 }
