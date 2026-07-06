@@ -25,6 +25,7 @@ import { searchByIndustryTool, runSearchByIndustry } from "./tools/searchByIndus
 import { getRecentDevelopmentsTool, runGetRecentDevelopments } from "./tools/getRecentDevelopments.js";
 import { getTopInsightsTool, runGetTopInsights } from "./tools/getTopInsights.js";
 import { askCyborgConfig } from "./lib/config.js";
+import { MCP_UTM_QUERY } from "./lib/askcyborg.js";
 
 interface Env {
   ASKCYBORG_API_BASE: string;
@@ -232,7 +233,8 @@ export default {
             title: "AskCyborg",
             description:
               "Analyst-debate research on every public and private company. Reports, scores, audio briefings.",
-            homepage: "https://askcyborg.com/mcp",
+            // UTM-tagged: MCP directories render this as a clickable link.
+            homepage: `https://askcyborg.com/mcp?${MCP_UTM_QUERY}`,
             documentation: "https://github.com/Ask-Cyborg/askcyborg-mcp",
             license: "MIT",
           },

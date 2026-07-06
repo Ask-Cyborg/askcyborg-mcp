@@ -3,7 +3,7 @@
   "name": "io.github.Ask-Cyborg/askcyborg-mcp",
   "title": "AskCyborg",
   "description": "Analyst-debate research on every public and private company. 8 tools: search, score, compare, more.",
-  "websiteUrl": "https://askcyborg.com/mcp",
+  "websiteUrl": "https://askcyborg.com/mcp?utm_source=mcp&utm_medium=ai_assistant",
   "repository": {
     "url": "https://github.com/Ask-Cyborg/askcyborg-mcp",
     "source": "github"

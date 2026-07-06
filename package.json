@@ -10,6 +10,7 @@
     "deploy": "wrangler deploy",
     "deploy:production": "wrangler deploy --env production",
     "typecheck": "tsc --noEmit",
+    "test": "bun test",
     "lint": "echo 'no linter wired yet'"
   },
   "keywords": [
